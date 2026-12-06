@@ -14,7 +14,6 @@ import {
   mongodb,
   git,
   docker,
-  // threejs,
   ub,
   teepyjob,
   hapticmedia,
@@ -41,10 +40,7 @@ import {
 
 // Galeries de captures par projet
 const batipiloteLogo = "/assets/ProjectAssets/batipilote/logo.webp";
-const bikemapperPreview = "/assets/ProjectAssets/bikemapper/demo/bikemapper-preview.mp4";
 const bikemapperShowcase = "/assets/ProjectAssets/bikemapper/demo/bikemapper-showcase.mp4";
-const youwatchPreview = "/assets/ProjectAssets/youwatch/demo/youwatch-preview.mp4";
-const youwatchShowcase = "/assets/ProjectAssets/youwatch/demo/youwatch-showcase.mp4";
 const kmertubeLogo = "/assets/ProjectAssets/kmertube/logo.svg";
 const kmertubeCover = "/assets/ProjectAssets/kmertube/gallery/kmertube-cover.webp";
 const kmertubeShowcase = "/assets/ProjectAssets/kmertube/demo/kmertube-showcase.mp4";
@@ -70,7 +66,6 @@ const pokecraftCollection = "/assets/ProjectAssets/poke-craft/gallery/pokecraft-
 const pokecraftEquipe = "/assets/ProjectAssets/poke-craft/gallery/pokecraft-09-equipe.webp";
 const pokecraftBooster = "/assets/ProjectAssets/poke-craft/gallery/pokecraft-10-booster.webp";
 const batipiloteShowcase = "/assets/ProjectAssets/batipilote/demo/batipilote-showcase.mp4";
-const applePreview = "/assets/ProjectAssets/apple/demo/apple-preview.mp4";
 const appleShowcase = "/assets/ProjectAssets/apple/demo/apple-showcase.mp4";
 const brainwavePreview = "/assets/ProjectAssets/brainwave/demo/brainwave-preview.mp4";
 const batipiloteScreen1 = "/assets/ProjectAssets/batipilote/gallery/1.webp";
@@ -352,59 +347,6 @@ const testimonials = [
 ];
 
 const projects = [
-  // {
-  //   name: "GPT3_Showcase",
-  //   description:
-  //     "Transformation d'un design Figma en site web fonctionnel, moderne et responsive. Amélioration de mes capacités actuelles en CSS.",
-  //   tags: [
-  //     {
-  //       name: "html",
-  //     },
-  //     {
-  //       name: "css",
-  //     },
-  //     {
-  //       name: "react",
-  //     },
-  //   ],
-  //   image: gpt3,
-  //   source_code_link: "https://github.com/CodeShadowing95/GPT3-Webpage",
-  //   app_link: "https://gpt3-ui-ux-app.netlify.app/"
-  // },
-  // {
-  //   id: "rehobothnettoyage",
-  //   name: "REHOBOTH Nettoyage",
-  //   description:
-  //     "Site vitrine pour une entreprise de nettoyage professionnel basée à Lyon. Besoin de nettoyer vos bureaux, nettoyage de fin de chantier,... Contactez les et obtenez un devis gratuitement. Coûts adaptés à vos budgets et qualité de service garantis.",
-  //   reason: "Projet client",
-  //   tags: [
-  //     {
-  //       name: "react",
-  //     },
-  //     {
-  //       name: "tailwindcss",
-  //     },
-  //   ],
-  //   image: rehobothnettoyage,
-  //   source_code_link: "#",
-  //   app_link: "https://rehobothnettoyage.com/",
-  //   status: "Terminé",
-  //   details: {
-  //     fullDescription:
-  //       "REHOBOTH Nettoyage est un site vitrine entreprise proposant des services de nettoyage pour particuliers et professionnels, basée à Lyon. Si vous avez besoin de nettoyer votre domicile, vos bureaux, nettoyage de fin de chantier,... Contactez les et obtenez un devis gratuitement. Coûts adaptés à vos budgets et qualité de service garantis.",
-  //     keyObjectives: [
-  //       "Présenter clairement les services et la valeur ajoutée",
-  //       "Permettre une demande de contact/devis rapide",
-  //       "Renforcer la crédibilité avec un design professionnel",
-  //     ],
-  //     functionalities: [
-  //       "Pages services (ménage, vitres, bureaux, etc.)",
-  //       "Formulaire de contact et demande de devis",
-  //       "Mise en avant des engagements qualité et écologie",
-  //       "Responsive design (mobile, tablette, desktop)",
-  //     ],
-  //   },
-  // },
   {
     id: "rehoboth",
     featured: true,
@@ -926,68 +868,6 @@ const projects = [
       ],
     }
   },
-  // {
-  //   name: "Lyriks",
-  //   description:
-  //     "Site web de streaming temporaire (limité par par l'API utilisé) de musiques, découvrir les nouveaux morceaux, les artistes du moment, etc... Assez conviviale",
-  //   tags: [
-  //     {
-  //       name: "react",
-  //     },
-  //     {
-  //       name: "nodejs",
-  //     },
-  //     {
-  //       name: "redux",
-  //     },
-  //     {
-  //       name: "restapi",
-  //     },
-  //   ],
-  //   image: lyriks,
-  //   source_code_link: "https://github.com/CodeShadowing95/Lyriks",
-  //   app_link: "https://na-lyriks-app.netlify.app/"
-  // },
-  // {
-  //   id: "memorymingle",
-  //   name: "Memory Mingle",
-  //   description:
-  //     "Application de création et de partage de photos (un peu comme Pinterest🙂), listing de photos et créations par catégorie et par utilisateur, recherche de photos,...",
-  //   reason: "Projet personnel",
-  //   tags: [
-  //     {
-  //       name: "react",
-  //     },
-  //     {
-  //       name: "nodejs",
-  //     },
-  //     {
-  //       name: "mongodb",
-  //     },
-  //     {
-  //       name: "tailwindcss",
-  //     },
-  //   ],
-  //   image: lugia,
-  //   source_code_link: "https://github.com/CodeShadowing95/lugia",
-  //   app_link: "https://lugia-app.netlify.app/",
-  //   status: "En cours",
-  //   details: {
-  //     fullDescription: "Memory Mingle est une application sociale orientée autour des images. Les utilisateurs créent, classent et partagent des photos par catégorie, explorent les créations d’autres utilisateurs et recherchent des contenus inspirants. L’objectif est de proposer une expérience simple et moderne pour la curation visuelle.",
-  //     keyObjectives: [
-  //       "Faciliter la création et le partage de visuels",
-  //       "Offrir une exploration par catégories et auteurs",
-  //       "Proposer une recherche rapide et pertinente",
-  //     ],
-  //     functionalities: [
-  //       "Publication et édition de photos",
-  //       "Catégorisation et tags",
-  //       "Recherche par mots-clés et catégories",
-  //       "Profils utilisateurs et listes de créations",
-  //       "Aimer/enregistrer des contenus",
-  //     ],
-  //   }
-  // },
   {
     id: "kamercare",
     name: "KamerCare",
@@ -1067,52 +947,6 @@ const projects = [
       ],
     }
   },
-  // {
-  //   name: "Employee Management",
-  //   description: "Application de gestion des employés. Ajouter, modifier, supprimer des employés. Gérer les informations des employés.",
-  //   tags: [
-  //     {
-  //       name: "angular",
-  //     },
-  //     {
-  //       name: "springboot",
-  //     },
-  //     {
-  //       name: "restapi",
-  //     },
-  //     {
-  //       name: "tailwindcss",
-  //     },
-  //   ],
-  //   image: empmanagement,
-  //   source_code_link: "https://github.com/CodeShadowing95/employeeManagement",
-  //   app_link: "https://github.com/CodeShadowing95/employeeManagementt"
-  // },
-  // {
-  //   name: "Promptopia",
-  //   description:
-  //     "Promptopia est un outil open-source d'IA pour le monde moderne qui permet de découvrir, de créer et de partager des messages créatifs. (En développement)",
-  //   tags: [
-  //     {
-  //       name: "nextjs",
-  //     },
-  //     {
-  //       name: "nodejs",
-  //     },
-  //     {
-  //       name: "typescript",
-  //     },
-  //     {
-  //       name: "restapi",
-  //     },
-  //     {
-  //       name: "tailwindcss",
-  //     },
-  //   ],
-  //   image: promptopia,
-  //   source_code_link: "https://github.com/CodeShadowing95/prompts",
-  //   app_link: "https://promptopia-mu-livid.vercel.app/"
-  // },
   {
     id: "servermanagement",
     name: "Server Management",

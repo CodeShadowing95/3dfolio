@@ -10,7 +10,6 @@ import { getTechInfo } from "../constants/tech";
 import { ArrowLeftIcon, ChevronIcon, ShareIcon, DemoIcon, GithubIcon } from "../components/workdetail/icons";
 import { TechBadge } from "../components/workdetail/parts";
 import Gallery from "../components/workdetail/Gallery";
-import CaseStudy from "../components/workdetail/CaseStudy";
 import { SocialIcon, hasSocialIcon } from "../components/workdetail/SocialIcons";
 import { track } from "../utils/analytics";
 import { useI18n } from "../i18n/I18nProvider";
@@ -193,7 +192,6 @@ const WorkDetail = ({ id }) => {
   // Écran mobile flottant à côté de la vidéo : 2e capture téléphone de la galerie (la 1re si une seule)
   const phoneScreens = project.gallery?.filter((image) => !image.wide) ?? [];
   const floatingScreen = phoneScreens[1] ?? phoneScreens[0];
-  const caseStudy = details.caseStudy;
   const siteLinks = project.links?.filter((link) => !link.social) ?? [];
   const socialLinks = project.links?.filter((link) => link.social) ?? [];
   // Projet client avec sa propre charte : la scène reprend ses couleurs
@@ -354,14 +352,11 @@ const WorkDetail = ({ id }) => {
         {/* Galerie de captures (si le projet en a) */}
         {project.gallery?.length > 0 && <Gallery key={`gallery-${id}`} images={project.gallery} projectName={project.name} />}
 
-        {/* Étude de cas (projets clients) : chiffres, problème, démarche, résultats */}
-        {caseStudy && <CaseStudy key={`case-${id}`} data={caseStudy} results={details.results} theme={project.theme} />}
-
         {/* Corps : récit à gauche, rôle et stack à droite */}
         <div className="mt-14 flex flex-col lg:flex-row gap-10 items-start">
           <article className="flex-[2] min-w-0 flex flex-col gap-11">
 
-            {!caseStudy && !details.resultsAfterObjectives && details.results?.length > 0 && (
+            {!details.resultsAfterObjectives && details.results?.length > 0 && (
               <section id="resultats" className="rounded-[20px] border border-transparent p-6 [background:linear-gradient(#100d25,#100d25)_padding-box,linear-gradient(135deg,#22d3ee,#804dee)_border-box]">
                 <h2 className={h2Class}>{text.results}</h2>
                 <ul className={listClass}>
@@ -396,7 +391,7 @@ const WorkDetail = ({ id }) => {
               </section>
             )}
 
-            {!caseStudy && details.resultsAfterObjectives && details.results?.length > 0 && (
+            {details.resultsAfterObjectives && details.results?.length > 0 && (
               <section id="resultats" className="rounded-[20px] border border-transparent p-6 [background:linear-gradient(#100d25,#100d25)_padding-box,linear-gradient(135deg,#22d3ee,#804dee)_border-box]">
                 <h2 className={h2Class}>{text.results}</h2>
                 <ul className={listClass}>

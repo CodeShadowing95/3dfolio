@@ -24,3 +24,6 @@
 
 # Page 404 du site
 ErrorDocument 404 /404.html
+
+# Ancien lien du CV : redirigé vers le CV actuel
+Redirect 301 /CV.pdf /cv/Patrick-Namegni-CV-FR.pdf
