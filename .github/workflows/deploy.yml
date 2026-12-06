@@ -48,7 +48,28 @@ jobs:
           test -f out/project/batipilote/index.html
           find out -maxdepth 2 -type f | head -30
 
+      # Le serveur FTP d'Hostinger refuse parfois la connexion un instant (timeout) :
+      # on tente une première fois sans faire échouer le job, puis on réessaie une fois après une pause
       - name: Deploy out folder to Hostinger
+        id: ftp1
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: /domains/patrktech.com/public_html/
+          local-dir: ./out/
+          protocol: ftp
+          port: 21
+          dangerous-clean-slate: false
+
+      - name: Wait before retrying FTP deploy
+        if: steps.ftp1.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy out folder to Hostinger (retry)
+        if: steps.ftp1.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
