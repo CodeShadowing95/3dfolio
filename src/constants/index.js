@@ -95,6 +95,14 @@ const merkodSombre = "/assets/ProjectAssets/merkod/gallery/merkod-07-mode-sombre
 const merkodEspaceCreateur = "/assets/ProjectAssets/merkod/gallery/merkod-08-espace-createur.webp";
 const merkodAdminStats = "/assets/ProjectAssets/merkod/gallery/merkod-09-admin-stats.webp";
 const merkodAdminAccueil = "/assets/ProjectAssets/merkod/gallery/merkod-10-admin-accueil.webp";
+// REHOBOTH Nettoyage : visuels issus de la direction artistique du projet et captures du site en ligne (v1.6.1)
+const rehobothDir = "/assets/ProjectAssets/rehoboth";
+const rehobothCover = `${rehobothDir}/gallery/rehoboth-cover.webp`;
+const rehobothLogo = `${rehobothDir}/logo.webp`;
+const rehobothShowcase = `${rehobothDir}/demo/rehoboth-showcase.mp4`;
+const rehobothShot = (name) => `${rehobothDir}/gallery/rehoboth-${name}.webp`;
+// Liens vers le site du client, marqués pour retrouver les visites venues du portfolio dans ses statistiques
+const rehobothUtm = "?utm_source=patrktech&utm_medium=portfolio&utm_campaign=rehoboth";
 
 // Lien de prise de rendez-vous (Calendly, Cal.com, Google Agenda...). Laisser vide pour masquer les boutons.
 export const BOOKING_URL = "";
@@ -397,6 +405,99 @@ const projects = [
   //     ],
   //   },
   // },
+  {
+    id: "rehoboth",
+    featured: true,
+    name: "REHOBOTH Nettoyage",
+    description:
+      "Nettoyage de bureaux, vitres et fins de chantier à Lyon et alentours. Depuis 2024, je conçois son site et je lui amène des clients : référencement, réseaux sociaux et prospection.",
+    reason: "Mission freelance",
+    // Encart publicitaire pour l'entreprise : carte vedette et fiche projet
+    promo: {
+      title: "Besoin d'un nettoyage à Lyon\u00a0?",
+      text: "Bureaux, vitres, fin de chantier ou contrat d'entretien : composez votre prestation et recevez une estimation tout de suite.",
+      cta: "Simuler mon devis",
+      url: `https://rehobothnettoyage.com/simulateur${rehobothUtm}`,
+      secondary: "Découvrir REHOBOTH",
+      secondaryUrl: `https://rehobothnettoyage.com/${rehobothUtm}`,
+    },
+    period: "Depuis 2024",
+    role: "Seul interlocuteur du dirigeant : recueil du besoin, direction artistique, SEO, marketing, prospection et conseil. Pour le code, je pilote des agents IA (Claude Code) : je fixe les règles, je découpe le travail, je relis chaque pull request et je fais la recette.",
+    tags: [
+      { name: "astro", label: "Astro" },
+      { name: "typescript", label: "TypeScript" },
+      { name: "cloudflare", label: "Cloudflare Workers" },
+      { name: "playwright", label: "Playwright" },
+      { name: "seo", label: { fr: "SEO local", en: "Local SEO" } },
+      { name: "ai", label: { fr: "Agents IA (Claude Code)", en: "AI agents (Claude Code)" } },
+    ],
+    image: rehobothCover,
+    video: rehobothShowcase,
+    // Vidéo de présentation montée, affichée en tête de la fiche projet
+    showcase: rehobothShowcase,
+    logo: rehobothLogo,
+    source_code_link: "",
+    app_link: `https://rehobothnettoyage.com/${rehobothUtm}`,
+    private_repo: true,
+    status: "En ligne",
+    // Couleurs de la charte du client, reprises sur sa fiche projet
+    theme: { accent: "#FFD84A", deep: "#0B1F6B", night: "#050D2B", sky: "#93D3F8" },
+    // Captures du site en ligne (wide : capture ordinateur, sinon téléphone)
+    gallery: [
+      { src: rehobothShot("01-heros-avant"), caption: "Le héros : la pièce encombrée, avant le passage de la raclette", wide: true },
+      { src: rehobothShot("02-heros-raclette"), caption: "La raclette nettoie l'écran au fil du défilement", wide: true },
+      { src: rehobothShot("03-heros-apres"), caption: "La même pièce, propre", wide: true },
+      { src: rehobothShot("04-simulateur"), caption: "Simulateur : la feuille de devis se remplit en direct", wide: true },
+      { src: rehobothShot("05-zone"), caption: "Carte 3D de la zone d'intervention, dessinée en canvas sans bibliothèque", wide: true },
+      { src: rehobothShot("06-charte-couleurs"), caption: "Page de charte : les six couleurs et leurs contrastes", wide: true },
+      { src: rehobothShot("07-charte-composants"), caption: "Le design system en code : composants réutilisables", wide: true },
+      { src: rehobothShot("08-professionnels"), caption: "Page Professionnels : curseur avant / après dès l'arrivée", wide: true },
+      { src: rehobothShot("09-mobile-accueil"), caption: "Sur téléphone : la raclette passe aussi" },
+      { src: rehobothShot("10-mobile-simulateur"), caption: "Le simulateur de devis sur téléphone" },
+      { src: rehobothShot("11-mobile-zone"), caption: "La zone d'intervention sur téléphone" },
+    ],
+    links: [
+      { label: { fr: "Site", en: "Website" }, url: `https://rehobothnettoyage.com/${rehobothUtm}` },
+      { label: { fr: "Simulateur de devis", en: "Quote simulator" }, url: `https://rehobothnettoyage.com/simulateur${rehobothUtm}` },
+      { label: { fr: "Carte de la zone", en: "Service area map" }, url: `https://rehobothnettoyage.com/zone-intervention${rehobothUtm}` },
+      { label: "LinkedIn", url: "https://www.linkedin.com/company/rehoboth-nettoyage/", social: true, icon: "linkedin" },
+      { label: "Instagram", url: "https://www.instagram.com/rehoboth.nettoyage/", social: true, icon: "instagram" },
+      { label: "Facebook", url: "https://www.facebook.com/profile.php?id=61596982294193", social: true, icon: "facebook" },
+      { label: "TikTok", url: "https://www.tiktok.com/@rehobothnettoyage", social: true, icon: "tiktok" },
+      { label: { fr: "Avis Google", en: "Google reviews" }, url: "https://g.page/r/CR_aQwWA4rteEBI", social: true, icon: "google" },
+    ],
+    details: {
+      context:
+        "REHOBOTH Nettoyage est une entreprise individuelle créée en 2024 à Oullins (Métropole de Lyon) : bureaux, vitres, fin de chantier et contrats d'entretien pour les professionnels. J'accompagne son dirigeant en freelance depuis 2024, seul interlocuteur, avec tous les rôles d'une petite agence. Le site est en ligne depuis 2024 ; sa refonte complète est en ligne depuis le 27 novembre 2026.",
+      // Résultats affichés après les objectifs (récit : contexte, projet, objectifs, résultats)
+      resultsAfterObjectives: true,
+      results: [
+        "Plus de 20 demandes de devis reçues par le site depuis 2024",
+        "Plus de 150 clics depuis Google depuis 2024 (Search Console)",
+        "Accessibilité WCAG 2.2 AA, Lighthouse 90 minimum en performance et 95 ailleurs, contrôlés à chaque pull request",
+        "30 fichiers de tests de bout en bout (Playwright, axe) et 6 suites de tests unitaires",
+        "Plus de 1 000 entreprises prospectées depuis 2024",
+        "4 réseaux sociaux et une fiche Google créés et reliés au site",
+      ],
+      fullDescription:
+        "La refonte complète du site : 21 pages qui transforment les visites en demandes de devis, sans framework JavaScript côté client : Astro en sortie statique, hébergé sur Cloudflare Workers. Le héros raconte le métier en une image : une raclette nettoie la scène à mesure que l'on descend. Le simulateur affiche une fourchette de prix et une feuille de devis mise à jour en direct, la carte 3D de la zone est calculée depuis une seule source de configuration. Les photos de pièces sont des illustrations générées pour la maquette, pas des prestations réelles. Derrière, une méthode d'équipe : branches et Conventional Commits, CI GitHub Actions à cinq contrôles bloquants, budgets de performance, releases automatisées.",
+      keyObjectives: [
+        "Refondre le site pour donner une image haut de gamme à l'entreprise",
+        "Rendre la demande de devis simple, même sur téléphone",
+        "Remplacer le porte-à-porte par une prospection organisée",
+      ],
+      functionalities: [
+        "Héros « sale vers propre » piloté par le défilement, avec repli si les animations sont désactivées",
+        "Simulateur de devis en deux modes, feuille de devis en direct",
+        "Carte 3D de la zone d'intervention en canvas 2D, sans bibliothèque",
+        "Transitions de page avec l'API View Transitions",
+        "Formulaires : actions serveur Astro, Cloudflare Turnstile, e-mails Brevo",
+        "Statistiques sans cookie (Umami), donc sans bandeau de consentement",
+        "SEO local : JSON-LD, Search Console, Bing Webmaster Tools, Google Business Profile",
+        "Prospection : extraction Google Maps (Apify), lots quotidiens et feuilles de tournée",
+      ],
+    },
+  },
   {
     id: "pokecraft",
     featured: true,
@@ -776,7 +877,7 @@ const projects = [
   },
   {
     id: "kmertube",
-    featured: true,
+    // featured: true,
     name: "KmerTube",
     description:
       "Plateforme vidéo inspirée de YouTube, à l'interface modernisée : regarder n'importe quelle vidéo, la rechercher, parcourir les catégories et les chaînes.",

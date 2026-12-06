@@ -2,6 +2,64 @@
 // Only the texts live here: images, links, tags and order stay in index.js.
 // A field missing here falls back to the French text.
 const projectsEn = {
+  rehoboth: {
+    description:
+      "Office, window and post-construction cleaning in and around Lyon. Since 2024, I have been building its website and bringing it clients: SEO, social media and prospecting.",
+    reason: "Freelance mission",
+    promo: {
+      title: "Need cleaning in Lyon?",
+      text: "Offices, windows, post-construction or a maintenance contract: build your service and get an estimate right away.",
+      cta: "Simulate my quote",
+      secondary: "Discover REHOBOTH",
+    },
+    period: "Since 2024",
+    role: "Sole contact of the owner: requirements, art direction, SEO, marketing, prospecting and advice. For the code, I direct AI agents (Claude Code): I set the rules, split the work, review every pull request and run acceptance testing.",
+    status: "Live",
+    captions: [
+      "The hero: the cluttered room, before the squeegee pass",
+      "The squeegee cleans the screen as you scroll",
+      "The same room, clean",
+      "Simulator: the quote sheet fills in live",
+      "3D map of the service area, drawn on canvas with no library",
+      "Brand guidelines page: the six colours and their contrasts",
+      "The design system in code: reusable components",
+      "Businesses page: a before / after slider right at the top",
+      "On a phone: the squeegee passes too",
+      "The quote simulator on a phone",
+      "The service area on a phone",
+    ],
+    details: {
+      context:
+        "REHOBOTH Nettoyage is a sole proprietorship founded in 2024 in Oullins (Lyon metropolitan area): offices, windows, post-construction cleaning and maintenance contracts for businesses. I have been working with its owner as a freelancer since 2024, as his only contact, covering every role of a small agency. The site has been live since 2024; its complete redesign has been live since 27 November 2026.",
+      // Résultats affichés après les objectifs (récit : contexte, projet, objectifs, résultats)
+      resultsAfterObjectives: true,
+      results: [
+        "More than 20 quote requests received through the site since 2024",
+        "More than 150 clicks from Google since 2024 (Search Console)",
+        "WCAG 2.2 AA accessibility, Lighthouse at least 90 for performance and 95 elsewhere, checked on every pull request",
+        "30 end-to-end test files (Playwright, axe) and 6 unit test suites",
+        "More than 1,000 companies prospected since 2024",
+        "4 social accounts and a Google profile created and linked to the site",
+      ],
+      fullDescription:
+        "The complete redesign of the site: 21 pages that turn visits into quote requests, with no client-side JavaScript framework: Astro static output, hosted on Cloudflare Workers. The hero tells the trade in one image: a squeegee cleans the scene as you scroll. The simulator shows a price range and a quote sheet updated live, and the 3D service area map is computed from a single configuration source. The room photos are illustrations generated for the mockup, not real jobs. Behind it, a team method: branches and Conventional Commits, GitHub Actions CI with five blocking checks, performance budgets, automated releases.",
+      keyObjectives: [
+        "Redesign the site to give the company a premium image",
+        "Make requesting a quote simple, even on a phone",
+        "Replace door-to-door with organised prospecting",
+      ],
+      functionalities: [
+        "Scroll-driven \"dirty to clean\" hero, with a fallback when animations are disabled",
+        "Two-mode quote simulator, live quote sheet",
+        "3D service area map on a 2D canvas, no library",
+        "Page transitions with the View Transitions API",
+        "Forms: Astro server actions, Cloudflare Turnstile, Brevo e-mails",
+        "Cookie-free analytics (Umami), so no consent banner",
+        "Local SEO: JSON-LD, Search Console, Bing Webmaster Tools, Google Business Profile",
+        "Prospecting: Google Maps extraction (Apify), daily batches and route sheets",
+      ],
+    },
+  },
   batipilote: {
     description:
       "AI copilot for construction tradespeople: quotes generated from voice dictation, e-invoicing and analysis of job-site photos.",

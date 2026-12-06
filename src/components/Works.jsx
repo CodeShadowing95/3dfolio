@@ -48,7 +48,7 @@ const hasTag = (project, ...names) => project.tags.some((tag) => names.includes(
 
 const FILTERS = {
   all: () => true,
-  fullstack: (p) => hasTag(p, "nodejs", "restapi", "mongodb", "springboot", "laravel", "postgresql"),
+  fullstack: (p) => hasTag(p, "nodejs", "restapi", "mongodb", "springboot", "laravel", "postgresql", "cloudflare"),
   ai: (p) => hasTag(p, "ai"),
   react: (p) => hasTag(p, "react", "react native"),
   next: (p) => hasTag(p, "next", "nextjs"),
@@ -139,7 +139,6 @@ StretchedLink.propTypes = {
 // Projet phare : grande carte à bordure dégradée, aperçu incliné en perspective
 const Spotlight = ({ project, text }) => {
   const [hovered, setHovered] = useState(false);
-  const objectives = project.details?.keyObjectives?.slice(0, 2) ?? [];
 
   return (
     <motion.article
@@ -173,21 +172,25 @@ const Spotlight = ({ project, text }) => {
           </StretchedLink>
         </h3>
         <p className="text-[#dfd9ff] text-[15px] sm:text-[16px] leading-[1.65]">{project.description}</p>
-        {objectives.length > 0 && (
-          <ul className="flex flex-col gap-2 text-secondary text-[15px]">
-            {objectives.map((objective) => (
-              <li key={objective} className="flex gap-2">
-                <span className="text-cyan" aria-hidden="true">→</span>
-                {objective}
-              </li>
-            ))}
-          </ul>
-        )}
         <TechChips tags={project.tags} max={5} />
         <div className="mt-1 flex items-center justify-between gap-4">
-          <span className="font-semibold text-cyan group-hover:underline" aria-hidden="true">
-            {text.open} →
-          </span>
+          {/* Projet client : appel à l'action vers son site à la place de « Voir le projet » (au-dessus du lien de la carte) */}
+          {project.promo ? (
+            <a
+              href={project.promo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("projet-pub", { projet: project.id, emplacement: "carte" })}
+              className="relative z-20 inline-flex items-center gap-2 min-h-[46px] px-5 rounded-[12px] bg-[#FFD84A] hover:bg-[#ffe27a] text-[#050D2B] font-bold text-[15px] transition-colors"
+            >
+              {project.promo.cta}
+              <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <span className="font-semibold text-cyan group-hover:underline" aria-hidden="true">
+              {text.open} →
+            </span>
+          )}
           {/* Hors de l'aperçu incliné : sa perspective le placerait sous le lien de la carte */}
           <ExternalLinks project={project} text={text} className="relative" />
         </div>

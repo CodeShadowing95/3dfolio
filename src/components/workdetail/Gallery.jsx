@@ -72,7 +72,7 @@ const Gallery = ({ images, projectName }) => {
   return (
     <section id="galerie" className="mt-7 space-y-4">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="text-white text-xl font-semibold">{en ? "App preview" : "Aperçu de l'application"}</h2>
+        <h2 className="text-white text-xl font-semibold">{images.some((image) => image.wide) ? (en ? "Website preview" : "Aperçu du site") : en ? "App preview" : "Aperçu de l'application"}</h2>
         <p className="text-white/60 text-sm">{images.length} {en ? "screenshots" : "captures"}</p>
       </div>
 
@@ -83,7 +83,7 @@ const Gallery = ({ images, projectName }) => {
           className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-none [&::-webkit-scrollbar]:hidden"
         >
           {images.map((image, index) => (
-            <li key={image.src} className="snap-start shrink-0 w-40 sm:w-48">
+            <li key={image.src} className={`snap-start shrink-0 ${image.wide ? "w-72 sm:w-[420px]" : "w-40 sm:w-48"}`}>
               <button
                 type="button"
                 onClick={() => setOpenIndex(index)}
@@ -94,7 +94,9 @@ const Gallery = ({ images, projectName }) => {
                   src={image.src}
                   alt={image.caption}
                   loading="lazy"
-                  className="w-full aspect-1/2 object-cover object-top rounded-[26px] border-[6px] border-[#1c1640] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] transition group-hover:border-accent/60 group-focus-visible:ring-2 group-focus-visible:ring-accent"
+                  className={`w-full object-cover object-top border-[#1c1640] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] transition group-hover:border-accent/60 group-focus-visible:ring-2 group-focus-visible:ring-accent ${
+                    image.wide ? "aspect-[16/10] rounded-2xl border-4" : "aspect-1/2 rounded-[26px] border-[6px]"
+                  }`}
                 />
                 <span className="mt-2.5 block text-[13px] text-secondary leading-[1.4]">{image.caption}</span>
               </button>
@@ -144,7 +146,7 @@ const Gallery = ({ images, projectName }) => {
           </button>
 
           <figure className="relative flex flex-col items-center gap-3" onClick={(event) => event.stopPropagation()}>
-            <img src={current.src} alt={current.caption} className="max-h-[80vh] w-auto rounded-2xl shadow-2xl" />
+            <img src={current.src} alt={current.caption} className="max-h-[80vh] max-w-[92vw] w-auto rounded-2xl shadow-2xl" />
             <figcaption className="text-white/85 text-sm text-center">
               {current.caption}
               <span className="ml-2 text-white/50 tabular-nums">
@@ -190,6 +192,7 @@ Gallery.propTypes = {
     PropTypes.shape({
       src: PropTypes.string.isRequired,
       caption: PropTypes.string.isRequired,
+      wide: PropTypes.bool,
     })
   ),
   projectName: PropTypes.string.isRequired,

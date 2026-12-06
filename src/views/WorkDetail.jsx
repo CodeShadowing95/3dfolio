@@ -10,6 +10,9 @@ import { getTechInfo } from "../constants/tech";
 import { ArrowLeftIcon, ChevronIcon, ShareIcon, DemoIcon, GithubIcon } from "../components/workdetail/icons";
 import { TechBadge } from "../components/workdetail/parts";
 import Gallery from "../components/workdetail/Gallery";
+import CaseStudy from "../components/workdetail/CaseStudy";
+import { SocialIcon, hasSocialIcon } from "../components/workdetail/SocialIcons";
+import { track } from "../utils/analytics";
 import { useI18n } from "../i18n/I18nProvider";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 
@@ -43,6 +46,9 @@ const copy = {
     features: "Fonctionnalités clés",
     role: "Mon rôle",
     stack: "Stack technique",
+    links: "Liens",
+    socials: "Retrouvez-les sur",
+    follow: (name) => `${name} sur`,
     ctaTitle: "Un projet similaire en tête ?",
     ctaText: "Parlons-en, je suis disponible immédiatement.",
     prevShort: "Précédent",
@@ -73,6 +79,9 @@ const copy = {
     features: "Key features",
     role: "My role",
     stack: "Tech stack",
+    links: "Links",
+    socials: "Find them on",
+    follow: (name) => `${name} on`,
     ctaTitle: "Got a similar project in mind?",
     ctaText: "Let's talk, I'm available right away.",
     prevShort: "Previous",
@@ -181,8 +190,16 @@ const WorkDetail = ({ id }) => {
   }
 
   const details = project.details || {};
-  // Écran mobile flottant à côté de la vidéo : 2e capture de la galerie (la 1re si une seule)
-  const floatingScreen = project.gallery?.[1] ?? project.gallery?.[0];
+  // Écran mobile flottant à côté de la vidéo : 2e capture téléphone de la galerie (la 1re si une seule)
+  const phoneScreens = project.gallery?.filter((image) => !image.wide) ?? [];
+  const floatingScreen = phoneScreens[1] ?? phoneScreens[0];
+  const caseStudy = details.caseStudy;
+  const siteLinks = project.links?.filter((link) => !link.social) ?? [];
+  const socialLinks = project.links?.filter((link) => link.social) ?? [];
+  // Projet client avec sa propre charte : la scène reprend ses couleurs
+  const stageStyle = project.theme
+    ? { background: `radial-gradient(1100px 700px at 70% 38%, ${project.theme.deep} 0%, ${project.theme.deep}8c 38%, ${project.theme.night}00 72%), ${project.theme.night}` }
+    : undefined;
 
   return (
     <div className="bg-primary min-h-screen relative overflow-x-clip">
@@ -302,6 +319,7 @@ const WorkDetail = ({ id }) => {
           initial="hidden"
           animate="show"
           aria-label={text.demoLabel}
+          style={stageStyle}
           className="project-stage relative mt-12 rounded-[28px] overflow-hidden border border-white/[0.08] bg-[radial-gradient(ellipse_at_40%_40%,#1d1450_0%,#0a0b22_60%,#050816_100%)] p-4 sm:p-8 lg:p-0 lg:h-[620px] lg:flex lg:items-center lg:justify-center"
         >
           <div aria-hidden="true" className="absolute inset-0 opacity-[0.18] [background:radial-gradient(circle,rgba(255,255,255,.5)_1px,transparent_1.5px)_0_0/44px_44px]" />
@@ -336,10 +354,14 @@ const WorkDetail = ({ id }) => {
         {/* Galerie de captures (si le projet en a) */}
         {project.gallery?.length > 0 && <Gallery key={`gallery-${id}`} images={project.gallery} projectName={project.name} />}
 
+        {/* Étude de cas (projets clients) : chiffres, problème, démarche, résultats */}
+        {caseStudy && <CaseStudy key={`case-${id}`} data={caseStudy} results={details.results} theme={project.theme} />}
+
         {/* Corps : récit à gauche, rôle et stack à droite */}
         <div className="mt-14 flex flex-col lg:flex-row gap-10 items-start">
           <article className="flex-[2] min-w-0 flex flex-col gap-11">
-            {details.results?.length > 0 && (
+
+            {!caseStudy && !details.resultsAfterObjectives && details.results?.length > 0 && (
               <section id="resultats" className="rounded-[20px] border border-transparent p-6 [background:linear-gradient(#100d25,#100d25)_padding-box,linear-gradient(135deg,#22d3ee,#804dee)_border-box]">
                 <h2 className={h2Class}>{text.results}</h2>
                 <ul className={listClass}>
@@ -349,7 +371,6 @@ const WorkDetail = ({ id }) => {
                 </ul>
               </section>
             )}
-
             {details.context && (
               <section id="contexte">
                 <h2 className={h2Class}>{text.context}</h2>
@@ -375,6 +396,16 @@ const WorkDetail = ({ id }) => {
               </section>
             )}
 
+            {!caseStudy && details.resultsAfterObjectives && details.results?.length > 0 && (
+              <section id="resultats" className="rounded-[20px] border border-transparent p-6 [background:linear-gradient(#100d25,#100d25)_padding-box,linear-gradient(135deg,#22d3ee,#804dee)_border-box]">
+                <h2 className={h2Class}>{text.results}</h2>
+                <ul className={listClass}>
+                  {details.results.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
             {details.functionalities?.length > 0 && (
               <section id="fonctionnalites">
                 <h2 className={h2Class}>{text.features}</h2>
@@ -390,6 +421,93 @@ const WorkDetail = ({ id }) => {
           </article>
 
           <aside className="flex-1 w-full min-w-0 flex flex-col gap-[18px] lg:sticky lg:top-8">
+            {/* Encart publicitaire pour l'entreprise cliente, à ses couleurs */}
+            {project.promo && (
+              <div
+                className="relative overflow-hidden rounded-[20px] border border-white/10 p-6"
+                style={{ background: `radial-gradient(500px 300px at 85% 0%, ${project.theme?.deep ?? "#1d1450"} 0%, ${project.theme?.night ?? "#100d25"} 80%)` }}
+              >
+                {project.logo && <img src={project.logo} alt="" className="absolute -right-4 -top-4 w-28 opacity-25" />}
+                <p className="relative text-white font-bold text-[20px] leading-tight">{project.promo.title}</p>
+                <p className="relative mt-2.5 text-[15px] leading-[1.6] text-[#e8e4f6]">{project.promo.text}</p>
+                <a
+                  href={project.promo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track("projet-pub", { projet: project.id, emplacement: "fiche" })}
+                  className="relative mt-5 flex items-center justify-center gap-2 min-h-[50px] rounded-[12px] font-bold text-[16px] transition-opacity hover:opacity-90"
+                  style={{ background: project.theme?.accent ?? "#7c4dff", color: project.theme?.night ?? "#fff" }}
+                >
+                  {project.promo.cta}
+                  <span aria-hidden="true">↗</span>
+                </a>
+                {project.promo.secondaryUrl && (
+                  <a
+                    href={project.promo.secondaryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => track("projet-pub", { projet: project.id, emplacement: "fiche-site" })}
+                    className="relative mt-2.5 flex items-center justify-center min-h-[44px] rounded-[12px] border border-white/25 text-white font-semibold text-[15px] hover:bg-white/10 transition-colors"
+                  >
+                    {project.promo.secondary}
+                  </a>
+                )}
+              </div>
+            )}
+            {project.links?.length > 0 && (
+              <div className={`${cardClass} p-6`}>
+                <p className={eyebrowClass}>{text.links}</p>
+                {siteLinks.length > 0 && (
+                  <ul className="mt-3 flex flex-col">
+                    {siteLinks.map((link) => (
+                      <li key={link.url} className="border-b border-white/[0.06] last:border-0">
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-between gap-3 min-h-[44px] text-[15px] text-white hover:text-accent-light transition-colors"
+                        >
+                          {pick(link.label)}
+                          <span aria-hidden="true" className="text-secondary">↗</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {socialLinks.length > 0 && (
+                  <>
+                    <p className={`${eyebrowClass} mt-5`}>{text.socials}</p>
+                    <ul className="mt-3 flex flex-wrap gap-2.5">
+                      {socialLinks.map((link) => (
+                        <li key={link.url}>
+                          {hasSocialIcon(link.icon) ? (
+                            <a
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${text.follow(project.name)} ${pick(link.label)}`}
+                              title={pick(link.label)}
+                              className="block rounded-full transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
+                            >
+                              <SocialIcon name={link.icon} />
+                            </a>
+                          ) : (
+                            <a
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center min-h-[36px] px-3 rounded-full bg-white/5 border border-white/10 text-[13px] text-[#dfd9ff] hover:border-white/30 hover:text-white transition-colors"
+                            >
+                              {pick(link.label)}
+                            </a>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            )}
             {project.role && (
               <div className={`${cardClass} p-6`}>
                 <p className={eyebrowClass}>{text.role}</p>
