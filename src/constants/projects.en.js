@@ -9,7 +9,7 @@ const projectsEn = {
     promo: {
       title: "Need cleaning in Lyon?",
       text: "Offices, windows, post-construction or a maintenance contract: build your service and get an estimate right away.",
-      cta: "Simulate my quote",
+      cta: "Try the simulator",
       secondary: "Discover REHOBOTH",
     },
     period: "Since 2024",

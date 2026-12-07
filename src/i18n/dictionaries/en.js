@@ -22,6 +22,8 @@ const en = {
     recruiter: "Recruiter?",
     recruiterLink: "My profile in 30 seconds",
     scrollDown: "Scroll down to my profile",
+    cubeSteps: ["Understand", "Design", "Build", "Ship"],
+    cubeHint: "Click to shuffle",
   },
   achievements: {
     eyebrow: "Impact",

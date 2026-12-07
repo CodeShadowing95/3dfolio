@@ -358,7 +358,7 @@ const projects = [
     promo: {
       title: "Besoin d'un nettoyage à Lyon\u00a0?",
       text: "Bureaux, vitres, fin de chantier ou contrat d'entretien : composez votre prestation et recevez une estimation tout de suite.",
-      cta: "Simuler mon devis",
+      cta: "Tester le simulateur",
       url: `https://rehobothnettoyage.com/simulateur${rehobothUtm}`,
       secondary: "Découvrir REHOBOTH",
       secondaryUrl: `https://rehobothnettoyage.com/${rehobothUtm}`,

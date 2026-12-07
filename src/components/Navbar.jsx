@@ -106,16 +106,16 @@ const Navbar = () => {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 py-4 lg:py-5 flex justify-between items-center gap-6">
         <Link
           href={href("/")}
-          className="flex items-center gap-3"
+          className="flex items-center"
+          aria-label="Patrick Namegni"
           onClick={() => {
             setActive("");
             setToggle(false);
             window.scrollTo(0, 0);
           }}
         >
-          {/* Logo PN « Bloc » : cube isométrique, P à gauche, N à droite */}
-          <BrandMark size={42} />
-          <span className="text-white text-[17px] font-bold whitespace-nowrap">Patrick Namegni</span>
+          {/* Logo PN : le Rubik's Cube résolu, seul (le nom est déjà en grand dans le hero) */}
+          <BrandMark size={46} />
         </Link>
 
         {/* Barre complète à partir de 1024 px */}

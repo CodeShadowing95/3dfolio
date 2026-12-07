@@ -7,11 +7,10 @@ import { BOOKING_URL } from "../constants";
 import { track } from "../utils/analytics";
 import useVisitorCompany from "../hooks/useVisitorCompany";
 import useMounted from "../hooks/useMounted";
-import { HeroCoreCanvas } from "./canvas";
-import { HeroCoreFallback } from "./canvas/HeroCore";
+import { HeroCubeCanvas } from "./canvas";
+import { HeroCubeFallback } from "./canvas/HeroCube";
 import RecruiterPanel from "./RecruiterPanel";
 import RoleTitle from "./RoleTitle";
-import CvDownload from "./CvDownload";
 import { useI18n } from "../i18n/I18nProvider";
 
 // Bouton principal en #7c4dff : le blanc sur #915eff n'atteint que 4,0:1 de contraste
@@ -75,16 +74,9 @@ const Hero = () => {
             {t.hero.tagline}
           </motion.p>
 
-          <motion.div {...reveal(0.32)} className="mt-2 flex flex-col xs:flex-row flex-wrap gap-3.5">
-            <CvDownload emplacement="hero" />
-            <a
-              href="#contact"
-              onClick={() => track("contact-clic", { emplacement: "hero" })}
-              className={secondaryButton}
-            >
-              {t.common.contactMe}
-            </a>
-            {BOOKING_URL && (
+          {/* Les boutons CV et contact ne sont plus dans le hero : ils restent dans la barre de navigation */}
+          {BOOKING_URL && (
+            <motion.div {...reveal(0.32)} className="mt-2 flex">
               <a
                 href={BOOKING_URL}
                 target="_blank"
@@ -95,8 +87,8 @@ const Hero = () => {
               >
                 {t.common.bookCall}
               </a>
-            )}
-          </motion.div>
+            </motion.div>
+          )}
 
           <motion.button
             {...reveal(0.4)}
@@ -118,14 +110,15 @@ const Hero = () => {
           </motion.button>
         </div>
 
-        {/* Noyau 3D : sous le texte jusqu'à 1280 px, à droite au-delà */}
-        <div className="xl:flex-[1_1_44%] min-w-0 h-[300px] sm:h-[440px] xl:h-[600px]">
+        {/* Rubik's Cube PN : sous le texte jusqu'à 1280 px, à droite au-delà.
+            À droite, la hauteur suit celle de la fenêtre pour que le cube et son texte restent visibles sans défiler */}
+        <div className="xl:flex-[1_1_44%] min-w-0 h-[320px] sm:h-[440px] xl:h-[clamp(380px,calc(100svh-190px),600px)]">
           {mounted ? (
-            <Suspense fallback={<HeroCoreFallback />}>
-              <HeroCoreCanvas />
+            <Suspense fallback={<HeroCubeFallback />}>
+              <HeroCubeCanvas steps={t.hero.cubeSteps} hint={t.hero.cubeHint} />
             </Suspense>
           ) : (
-            <HeroCoreFallback />
+            <HeroCubeFallback />
           )}
         </div>
       </div>
