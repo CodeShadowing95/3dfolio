@@ -24,6 +24,16 @@ const en = {
     scrollDown: "Scroll down to my profile",
     cubeSteps: ["Understand", "Design", "Build", "Ship"],
     cubeHint: "Click to shuffle",
+    // The timer shown on the platform once the cube is solved
+    cubeSolved: (seconds) => `Solved in ${seconds.toFixed(1)} s`,
+    cubeChange: "Change the cube",
+    // Play mode: the visitor turns the rows
+    // The acronym written on a hidden face of the cube
+    cubeAi: "AI",
+    cubePlay: "Play",
+    cubeStop: "Stop",
+    cubePlayHint: "Your turn: drag a row",
+    cubeWon: (moves) => `Well done! Solved in ${moves} move${moves > 1 ? "s" : ""}`,
   },
   achievements: {
     eyebrow: "Impact",

@@ -24,6 +24,16 @@ const fr = {
     scrollDown: "Descendre vers le profil",
     cubeSteps: ["Comprendre", "Concevoir", "Développer", "Livrer"],
     cubeHint: "Clique pour remélanger",
+    // Le chrono affiché sur le plateau quand le cube est résolu
+    cubeSolved: (seconds) => `Résolu en ${seconds.toFixed(1).replace(".", ",")} s`,
+    cubeChange: "Changer de cube",
+    // Mode jeu : le visiteur tourne lui-même les rangées
+    // Le sigle écrit sur une face cachée du cube
+    cubeAi: "IA",
+    cubePlay: "Jouer",
+    cubeStop: "Arrêter",
+    cubePlayHint: "À toi : glisse une rangée",
+    cubeWon: (moves) => `Bravo ! Résolu en ${moves} coup${moves > 1 ? "s" : ""}`,
   },
   achievements: {
     eyebrow: "Impact",

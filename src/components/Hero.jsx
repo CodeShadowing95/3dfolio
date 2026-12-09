@@ -115,7 +115,17 @@ const Hero = () => {
         <div className="xl:flex-[1_1_44%] min-w-0 h-[320px] sm:h-[440px] xl:h-[clamp(380px,calc(100svh-190px),600px)]">
           {mounted ? (
             <Suspense fallback={<HeroCubeFallback />}>
-              <HeroCubeCanvas steps={t.hero.cubeSteps} hint={t.hero.cubeHint} />
+              <HeroCubeCanvas
+                steps={t.hero.cubeSteps}
+                hint={t.hero.cubeHint}
+                solved={t.hero.cubeSolved}
+                changeLabel={t.hero.cubeChange}
+                playLabel={t.hero.cubePlay}
+                stopLabel={t.hero.cubeStop}
+                playHint={t.hero.cubePlayHint}
+                won={t.hero.cubeWon}
+                aiText={t.hero.cubeAi}
+              />
             </Suspense>
           ) : (
             <HeroCubeFallback />
