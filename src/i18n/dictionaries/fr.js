@@ -17,7 +17,6 @@ const fr = {
     lab: "Labo IA",
   },
   hero: {
-    greeting: (company) => ["Bonjour l'équipe ", company, " 👋 Merci de votre visite."],
     tagline: "Je fabrique les sites et applications que les gens utilisent au quotidien, de l'écran jusqu'aux serveurs. Dernier résultat : une mise en ligne 5 fois plus rapide.",
     recruiter: "Recruteur ?",
     recruiterLink: "Mon profil en 30 secondes",

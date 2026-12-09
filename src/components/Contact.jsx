@@ -11,7 +11,6 @@ import LazyOnView from "./LazyOnView";
 import { SectionWrapper } from "../hoc";
 import { fadeIn } from "../utils/motion";
 import { track } from "../utils/analytics";
-import useVisitorCompany from "../hooks/useVisitorCompany";
 import { BOOKING_URL } from "../constants";
 import { useI18n } from "../i18n/I18nProvider";
 import Toast from "./Toast";
@@ -131,7 +130,6 @@ const EMPTY = { name: "", email: "", company: "", message: "" };
 const Contact = () => {
   const { locale, t } = useI18n();
   const c = copy[locale];
-  const visitorCompany = useVisitorCompany();
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -168,8 +166,7 @@ const Contact = () => {
     }
 
     setLoading(true);
-    // Entreprise : celle saisie, sinon celle du lien personnalisé (?pour=…)
-    const company = form.company.trim() || visitorCompany || "";
+    const company = form.company.trim();
     const subject = c.subject(form.name.trim(), company);
 
     emailjs
@@ -269,7 +266,7 @@ const Contact = () => {
             id="contact-company"
             name="company"
             label={c.company}
-            placeholder={visitorCompany || c.companyPh}
+            placeholder={c.companyPh}
             value={form.company}
             onChange={handleChange}
             autoComplete="organization"

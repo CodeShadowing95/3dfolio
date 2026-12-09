@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 
 import { BOOKING_URL } from "../constants";
 import { track } from "../utils/analytics";
-import useVisitorCompany from "../hooks/useVisitorCompany";
 import useMounted from "../hooks/useMounted";
 import { HeroCubeCanvas } from "./canvas";
 import { HeroCubeFallback } from "./canvas/HeroCube";
@@ -27,7 +26,6 @@ const reveal = (delay) => ({
 
 const Hero = () => {
   const [panelOpen, setPanelOpen] = useState(false);
-  const company = useVisitorCompany();
   const mounted = useMounted();
   const { t } = useI18n();
   const closePanel = useCallback(() => setPanelOpen(false), []);
@@ -40,17 +38,6 @@ const Hero = () => {
     <section className="relative w-full">
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 pt-[104px] lg:pt-[120px] flex flex-col xl:flex-row xl:items-center gap-4 xl:gap-8">
         <div className="xl:flex-[1_1_56%] min-w-0 flex flex-col gap-5 sm:gap-6">
-          {company && (
-            <motion.p
-              {...reveal(0.3)}
-              className="w-fit px-3 py-1.5 rounded-full border border-cyan/40 bg-cyan/10 text-white text-[14px] sm:text-[15px]"
-            >
-              {t.hero.greeting(company).map((part, i) =>
-                i === 1 ? <span key={i} className="font-semibold text-cyan">{part}</span> : part
-              )}
-            </motion.p>
-          )}
-
           <motion.p
             {...reveal(0)}
             className="inline-flex items-center gap-2.5 w-fit px-4 py-2 rounded-full border border-cyan/40 bg-cyan/10 text-[13px] sm:text-[14px] text-white"

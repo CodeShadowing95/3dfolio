@@ -17,7 +17,6 @@ const en = {
     lab: "AI lab",
   },
   hero: {
-    greeting: (company) => ["Hello ", company, " team 👋 Thanks for stopping by."],
     tagline: "I build the websites and apps people use every day, from the screen to the servers. Latest result: deployments 5 times faster.",
     recruiter: "Recruiter?",
     recruiterLink: "My profile in 30 seconds",
