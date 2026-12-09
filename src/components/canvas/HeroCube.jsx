@@ -496,7 +496,7 @@ const Scene = ({ variant, aiText, reducedMotion, onStep, caption, captionColor }
   const stage = useMemo(() => buildStage(), []);
   const puzzle = useMemo(() => buildPuzzle(variant, aiText), [variant, aiText]);
   const solver = useMemo(() => createSolver(puzzle.cubies), [puzzle]);
-  const { camera, size, invalidate } = useThree();
+  const { camera, size, invalidate, get } = useThree();
   // phase : "wait" (mélangé, immobile), "solve", "done"
   const machine = useRef({ phase: "done", queue: [], timer: 0, since: 99, flip: 0, nextFlip: 3, step: -1, played: 0, chrono: 0, hinted: true, grab: null });
 
@@ -577,7 +577,7 @@ const Scene = ({ variant, aiText, reducedMotion, onStep, caption, captionColor }
     const worldQuaternion = new THREE.Quaternion();
     interaction.grabSlice = (x, y, clientX, clientY) => {
       if (m.phase !== "play" || m.queue.length > 1) return false;
-      raycaster.setFromCamera({ x, y }, camera);
+      raycaster.setFromCamera({ x, y }, get().camera);
       const hit = raycaster.intersectObject(puzzle.group, true)[0];
       if (!hit) return false;
       let cubie = hit.object;
@@ -600,15 +600,18 @@ const Scene = ({ variant, aiText, reducedMotion, onStep, caption, captionColor }
       const dy = clientY - grab.clientY;
       if (dx * dx + dy * dy < PLAY_DRAG_PIXELS * PLAY_DRAG_PIXELS) return;
       m.grab = null;
+      // Caméra et taille lues au moment du geste : la taille change à chaque défilement de la page,
+      // elle ne doit donc pas relancer cet effet (sinon le cube se remélange quand on fait défiler)
+      const { camera: view, size: frame } = get();
       let best = null;
       [0, 1, 2]
         .filter((axis) => axis !== grab.axis)
         .forEach((axis) => {
           // Où part cet axe à l'écran ? On projette la pièce, puis la pièce décalée d'un cran
-          grab.parent.localToWorld(from.copy(grab.position)).project(camera);
-          grab.parent.localToWorld(to.copy(grab.position).add(AXES[axis])).project(camera);
-          const sx = (to.x - from.x) * size.width;
-          const sy = -(to.y - from.y) * size.height;
+          grab.parent.localToWorld(from.copy(grab.position)).project(view);
+          grab.parent.localToWorld(to.copy(grab.position).add(AXES[axis])).project(view);
+          const sx = (to.x - from.x) * frame.width;
+          const sy = -(to.y - from.y) * frame.height;
           const along = (dx * sx + dy * sy) / (Math.hypot(sx, sy) || 1);
           if (!best || Math.abs(along) > Math.abs(best.along)) best = { axis, along };
         });
@@ -630,7 +633,7 @@ const Scene = ({ variant, aiText, reducedMotion, onStep, caption, captionColor }
       interaction.grabSlice = () => false;
       interaction.dragSlice = () => {};
     };
-  }, [solver, puzzle, reducedMotion, onStep, camera, size]);
+  }, [solver, puzzle, reducedMotion, onStep, get]);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
