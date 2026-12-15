@@ -17,6 +17,9 @@ const en = {
     lab: "AI lab",
   },
   hero: {
+    // Greeting shown when the link holds ?pour=Company
+    greeting: "For the team at",
+    cubeFor: (company) => `For ${company}`,
     tagline: "I build the websites and apps people use every day, from the screen to the servers. Latest result: deployments 5 times faster.",
     recruiter: "Recruiter?",
     recruiterLink: "My profile in 30 seconds",
@@ -33,6 +36,12 @@ const en = {
     cubeStop: "Stop",
     cubePlayHint: "Your turn: drag a row",
     cubeWon: (moves) => `Well done! Solved in ${moves} move${moves > 1 ? "s" : ""}`,
+  },
+  forCompany: {
+    eyebrow: (company) => `For ${company}`,
+    title: ["What I can bring to ", "."],
+    role: (role) => `Role: ${role}`,
+    cta: "Let's talk",
   },
   achievements: {
     eyebrow: "Impact",

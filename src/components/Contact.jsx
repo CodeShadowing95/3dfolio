@@ -12,6 +12,7 @@ import { SectionWrapper } from "../hoc";
 import { fadeIn } from "../utils/motion";
 import { track } from "../utils/analytics";
 import { BOOKING_URL } from "../constants";
+import useVisitor from "../hooks/useVisitor";
 import { useI18n } from "../i18n/I18nProvider";
 import Toast from "./Toast";
 
@@ -125,15 +126,19 @@ Field.propTypes = {
   multiline: PropTypes.bool,
 };
 
-const EMPTY = { name: "", email: "", company: "", message: "" };
+// company vaut null tant que le visiteur n'y a pas touché : le champ montre alors l'entreprise du lien (?pour=…)
+const EMPTY = { name: "", email: "", company: null, message: "" };
 
 const Contact = () => {
   const { locale, t } = useI18n();
   const c = copy[locale];
+  const visitor = useVisitor();
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState({ message: "", type: "success" });
+
+  const companyValue = form.company ?? visitor?.company ?? "";
 
   const showToast = (message, type = "success") => {
     setToast({ message, type });
@@ -166,7 +171,7 @@ const Contact = () => {
     }
 
     setLoading(true);
-    const company = form.company.trim();
+    const company = companyValue.trim();
     const subject = c.subject(form.name.trim(), company);
 
     emailjs
@@ -267,7 +272,7 @@ const Contact = () => {
             name="company"
             label={c.company}
             placeholder={c.companyPh}
-            value={form.company}
+            value={companyValue}
             onChange={handleChange}
             autoComplete="organization"
           />

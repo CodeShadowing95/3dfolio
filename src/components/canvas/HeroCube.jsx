@@ -778,7 +778,7 @@ const isLowEnd = () => {
   return saveData || memory <= 2 || cores <= 2;
 };
 
-const HeroCube = ({ steps, hint, solved, changeLabel, playLabel, stopLabel, playHint, won, aiText }) => {
+const HeroCube = ({ steps, hint, solved, changeLabel, playLabel, stopLabel, playHint, won, aiText, welcome }) => {
   const containerRef = useRef(null);
   const isVisible = useInViewport(containerRef, "100px 0px");
   const reducedMotion = usePrefersReducedMotion();
@@ -889,7 +889,8 @@ const HeroCube = ({ steps, hint, solved, changeLabel, playLabel, stopLabel, play
     if (step === -2) caption = playHint;
     else if (step >= 0 && step < 4) caption = steps[step];
     else if (step === 4) caption = solved(count);
-    else if (step === 5) caption = hint;
+    // Cube résolu : le plateau porte le nom de l'entreprise invitée, sinon l'invitation à cliquer
+    else if (step === 5) caption = welcome || hint;
     else if (step === 6) caption = won(count);
   }
 
@@ -967,6 +968,7 @@ HeroCube.propTypes = {
   playHint: PropTypes.string.isRequired,
   won: PropTypes.func.isRequired,
   aiText: PropTypes.string.isRequired,
+  welcome: PropTypes.string,
 };
 
 export default HeroCube;

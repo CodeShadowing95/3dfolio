@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { BOOKING_URL } from "../constants";
 import { track } from "../utils/analytics";
 import useMounted from "../hooks/useMounted";
+import useVisitor from "../hooks/useVisitor";
 import { HeroCubeCanvas } from "./canvas";
 import { HeroCubeFallback } from "./canvas/HeroCube";
 import RecruiterPanel from "./RecruiterPanel";
@@ -28,6 +29,9 @@ const Hero = () => {
   const [panelOpen, setPanelOpen] = useState(false);
   const mounted = useMounted();
   const { t } = useI18n();
+  const visitor = useVisitor();
+  // « Disponible immédiatement · CDI » : les deux moitiés servent au billet d'invitation
+  const [availableWhen, availableContract] = t.common.available.split(" · ");
   const closePanel = useCallback(() => setPanelOpen(false), []);
   const openPanel = () => {
     setPanelOpen(true);
@@ -38,13 +42,47 @@ const Hero = () => {
     <section className="relative w-full">
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 pt-[104px] lg:pt-[120px] flex flex-col xl:flex-row xl:items-center gap-4 xl:gap-8">
         <div className="xl:flex-[1_1_56%] min-w-0 flex flex-col gap-5 sm:gap-6">
-          <motion.p
-            {...reveal(0)}
-            className="inline-flex items-center gap-2.5 w-fit px-4 py-2 rounded-full border border-cyan/40 bg-cyan/10 text-[13px] sm:text-[14px] text-white"
-          >
-            <span className="w-2 h-2 rounded-full bg-cyan shadow-[0_0_10px_#22d3ee]" aria-hidden="true" />
-            {t.common.available}
-          </motion.p>
+          {visitor ? (
+            // Lien personnalisé (?pour=Entreprise) : un billet d'invitation en deux volets séparés par des pointillés,
+            // l'entreprise invitée d'un côté, ma disponibilité de l'autre. Le nom ne passe jamais à la ligne :
+            // sa taille s'adapte, et un nom très long est coupé par « … »
+            <motion.div
+              initial={{ opacity: 0, y: -14, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ type: "spring", stiffness: 180, damping: 16, delay: 0.3 }}
+              className="company-greeting w-fit max-w-full flex flex-col sm:flex-row rounded-2xl text-white"
+            >
+              <p className="min-w-0 flex flex-col gap-0.5 px-4 py-2.5">
+                <span className="text-[12px] sm:text-[13px] uppercase tracking-[0.14em] text-secondary whitespace-nowrap">
+                  {t.hero.greeting}
+                </span>
+                <span
+                  className={`company-shine font-bold leading-[1.25] whitespace-nowrap overflow-hidden text-ellipsis ${
+                    visitor.company.length > 24 ? "text-[17px] sm:text-[22px]" : "text-[20px] sm:text-[24px]"
+                  }`}
+                >
+                  {visitor.company}
+                </span>
+              </p>
+              {/* Sur mobile, ce volet tient sur une seule ligne pour ne pas repousser le nom et le cube */}
+              <p className="shrink-0 flex flex-row sm:flex-col items-center sm:items-start gap-2 sm:gap-0.5 px-4 py-2 sm:py-2.5 border-t sm:border-t-0 sm:border-l border-dashed border-cyan/45">
+                <span className="inline-flex items-center gap-2 text-[12px] sm:text-[13px] uppercase tracking-[0.14em] text-secondary whitespace-nowrap">
+                  <span className="company-dot w-2 h-2 rounded-full bg-cyan shadow-[0_0_10px_#22d3ee]" aria-hidden="true" />
+                  {availableWhen}
+                </span>
+                <span className="sm:hidden text-secondary" aria-hidden="true">·</span>
+                <span className="font-bold leading-[1.25] whitespace-nowrap text-[14px] sm:text-[24px]">{availableContract}</span>
+              </p>
+            </motion.div>
+          ) : (
+            <motion.p
+              {...reveal(0)}
+              className="inline-flex items-center gap-2.5 w-fit px-4 py-2 rounded-full border border-cyan/40 bg-cyan/10 text-[13px] sm:text-[14px] text-white"
+            >
+              <span className="w-2 h-2 rounded-full bg-cyan shadow-[0_0_10px_#22d3ee]" aria-hidden="true" />
+              {t.common.available}
+            </motion.p>
+          )}
 
           <motion.h1
             {...reveal(0.08)}
@@ -112,6 +150,7 @@ const Hero = () => {
                 playHint={t.hero.cubePlayHint}
                 won={t.hero.cubeWon}
                 aiText={t.hero.cubeAi}
+                welcome={visitor && visitor.company.length <= 20 ? t.hero.cubeFor(visitor.company) : ""}
               />
             </Suspense>
           ) : (

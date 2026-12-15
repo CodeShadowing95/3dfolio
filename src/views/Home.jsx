@@ -17,6 +17,7 @@ import { StarsCanvas } from "../components/canvas";
 import LazyOnView from "../components/LazyOnView";
 import Preloader from "../components/Preloader";
 import Footer from "../components/Footer";
+import ForCompany from "../components/ForCompany";
 
 // L'intro ne joue qu'une fois par visite (pas en revenant d'une page projet ni en rechargeant),
 // et jamais si le visiteur a demandé moins d'animations
@@ -69,6 +70,8 @@ const Home = () => {
                     aria-hidden="true"
                 />
                 <Hero />
+                {/* Affichée seulement quand le lien contient ?pour=Entreprise */}
+                <ForCompany />
                 <KeyAchievements />
             </div>
             <About />

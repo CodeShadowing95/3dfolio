@@ -17,6 +17,9 @@ const fr = {
     lab: "Labo IA",
   },
   hero: {
+    // Accueil affiché quand le lien contient ?pour=Entreprise
+    greeting: "Pour l'équipe",
+    cubeFor: (company) => `Pour ${company}`,
     tagline: "Je fabrique les sites et applications que les gens utilisent au quotidien, de l'écran jusqu'aux serveurs. Dernier résultat : une mise en ligne 5 fois plus rapide.",
     recruiter: "Recruteur ?",
     recruiterLink: "Mon profil en 30 secondes",
@@ -33,6 +36,12 @@ const fr = {
     cubeStop: "Arrêter",
     cubePlayHint: "À toi : glisse une rangée",
     cubeWon: (moves) => `Bravo ! Résolu en ${moves} coup${moves > 1 ? "s" : ""}`,
+  },
+  forCompany: {
+    eyebrow: (company) => `Pour ${company}`,
+    title: ["Ce que je peux apporter à ", "."],
+    role: (role) => `Poste visé : ${role}`,
+    cta: "Parlons-en",
   },
   achievements: {
     eyebrow: "Impact",
