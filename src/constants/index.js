@@ -30,7 +30,6 @@ import {
   brainwave,
   appleclone,
   servermanagement,
-  bikemapper,
   curriqulumai,
   kamercare,
   batipilote,
@@ -41,6 +40,7 @@ import {
 // Galeries de captures par projet
 const batipiloteLogo = "/assets/ProjectAssets/batipilote/logo.webp";
 const bikemapperShowcase = "/assets/ProjectAssets/bikemapper/demo/bikemapper-showcase.mp4";
+const bikemapperCover = "/assets/ProjectAssets/bikemapper/gallery/bikemapper-cover.webp";
 const kmertubeLogo = "/assets/ProjectAssets/kmertube/logo.svg";
 const kmertubeCover = "/assets/ProjectAssets/kmertube/gallery/kmertube-cover.webp";
 const kmertubeShowcase = "/assets/ProjectAssets/kmertube/demo/kmertube-showcase.mp4";
@@ -642,23 +642,23 @@ const projects = [
     id: "bikemapper",
     featured: true,
     name: "BikeMapper",
-    description:"Application de géolocalisation de stations de vélos en libre-service en France et dans le monde. Vous pouvez découvrir la liste des services, les bornes de station, les détails de la station par ville.",
+    description:
+      "Trouver un vélo ou une place libre en temps réel dans 17 réseaux de vélos en libre-service JCDecaux : carte en direct, trajet de station en station et replay de l'activité des dernières 24 h.",
     reason: "Test technique validé",
     tags: [
       {
         name: "react",
       },
       {
-        name: "nodejs",
+        name: "vite",
       },
       {
         name: "tailwindcss",
       },
-      {
-        name: "restapi",
-      },
+      { name: "mapbox", label: "Mapbox GL" },
+      { name: "jcdecaux", label: { fr: "API JCDecaux (temps réel)", en: "JCDecaux API (real time)" } },
     ],
-    image: bikemapper,
+    image: bikemapperCover,
     video: bikemapperShowcase,
     // Vidéo de présentation complète, affichée en tête de la fiche projet
     showcase: bikemapperShowcase,
@@ -666,22 +666,25 @@ const projects = [
     app_link: "https://bikemapper.netlify.app/",
     status: "Terminé",
     details: {
-      context: "Test technique réalisé dans le cadre d'une recherche d'alternance.",
+      context: "Test technique réalisé dans le cadre d'une recherche d'alternance, puis interface entièrement repensée en décembre 2026.",
       results: [
         "Test technique validé",
       ],
-      fullDescription: "BikeMapper est une application de cartographie des services de vélos en libre-service. Elle agrège les données des réseaux disponibles (France et international), affiche les stations sur une carte interactive, expose les disponibilités en temps réel et permet de consulter des détails par ville et par opérateur. L'interface est optimisée pour la découverte et la planification rapide.",
+      fullDescription: "BikeMapper répond à une question simple : où trouver un vélo, ou une place pour le rendre, maintenant ? L'application interroge en direct l'API JCDecaux pour 17 réseaux en France et en Europe (Vélo'v, VélôToulouse, Villo!, Sevici…). On choisit sa compagnie, ou on la compare aux autres dans un tableau, puis on arrive sur une carte où chaque station affiche ses vélos mécaniques, ses vélos électriques et ses places libres. L'onglet Trajet choisit pour vous une station avec un vélo près du départ et une station avec une place près de l'arrivée. L'onglet Pouls rejoue les dernières 24 heures de la ville pour voir où les vélos partent et arrivent. Chaque station a son propre lien à partager.",
       keyObjectives: [
-        "Centraliser les réseaux de vélos en libre-service",
-        "Offrir une cartographie claire et réactive",
-        "Informer sur disponibilité et caractéristiques des stations",
-        "Permettre la recherche par ville et opérateur",
+        "Répondre en un coup d'œil : un vélo ou une place, et à quelle distance",
+        "Rendre lisibles les données brutes de 17 réseaux de vélos",
+        "Aider à planifier un trajet complet, pas seulement une station",
+        "Garder la clé d'API côté serveur, jamais dans le navigateur",
       ],
       functionalities: [
-        "Carte interactive des stations",
-        "Filtrage par ville, réseau et type de service",
-        "Fiches détaillées de station (bornes, horaires, disponibilité)",
-        "Favoris et navigation rapide",
+        "Choix de la compagnie avec chiffres en direct, recherche et géolocalisation (« Autour de moi »)",
+        "Tableau comparatif des réseaux : stations, vélos, part d'électriques, stations vides, remplissage",
+        "Carte interactive Mapbox : stations regroupées et colorées selon le nombre de vélos, filtres vélo, place ou électrique",
+        "Fiche station : vélos mécaniques et électriques, places libres, paiement par carte, itinéraire et lien de partage",
+        "Trajet : meilleure station de départ et d'arrivée selon l'adresse",
+        "Pouls : replay des 24 dernières heures, vélos en circulation et stations les plus actives",
+        "Thème clair et sombre, plusieurs fonds de carte",
       ],
     }
   },
