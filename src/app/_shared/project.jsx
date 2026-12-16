@@ -5,6 +5,8 @@ import { projects } from "@/constants";
 import { alternates } from "./metadata";
 import { localizeProject } from "@/i18n/localizeProject";
 import LegacyProjectRedirect from "@/components/LegacyProjectRedirect";
+import JsonLd from "./JsonLd";
+import { projectJsonLd } from "./agentContent";
 
 // Logique commune des pages projet (/project/x/ et /en/project/x/)
 // Anciennes adresses de projets renommés : la page redirige vers la nouvelle
@@ -49,9 +51,16 @@ export const projectMetadata = (locale) =>
     };
   };
 
-export async function ProjectPage({ params }) {
-  const { id } = await params;
-  if (LEGACY_IDS[id]) return <LegacyProjectRedirect from={id} to={LEGACY_IDS[id]} />;
-  if (!findProject(id)) notFound();
-  return <WorkDetail id={id} />;
-}
+export const projectPage = (locale) =>
+  async function ProjectPage({ params }) {
+    const { id } = await params;
+    if (LEGACY_IDS[id]) return <LegacyProjectRedirect from={id} to={LEGACY_IDS[id]} />;
+    const found = findProject(id);
+    if (!found) notFound();
+    return (
+      <>
+        <JsonLd data={projectJsonLd(found, locale)} />
+        <WorkDetail id={id} />
+      </>
+    );
+  };

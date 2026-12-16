@@ -11,8 +11,8 @@ import BrandMark from "./BrandMark";
 const GITHUB_URL = "https://github.com/CodeShadowing95";
 
 const copy = {
-  fr: { nav: "Liens du pied de page", projects: "Projets", caseStudy: "Étude de cas", cv: "CV" },
-  en: { nav: "Footer links", projects: "Projects", caseStudy: "Case study", cv: "Résumé" },
+  fr: { nav: "Liens du pied de page", about: "À propos", projects: "Projets", caseStudy: "Étude de cas", contact: "Contact", cv: "CV" },
+  en: { nav: "Footer links", about: "About", projects: "Projects", caseStudy: "Case study", contact: "Contact", cv: "Résumé" },
 };
 
 const linkClass = "text-[#dfd9ff] hover:text-white transition-colors inline-flex min-h-[44px] items-center";
@@ -30,12 +30,18 @@ const Footer = () => {
         <span className="text-[14px] text-secondary">© {year} Patrick Namegni · patrktech.com</span>
       </div>
       <nav aria-label={c.nav} className="flex flex-wrap gap-x-[22px] text-[14px]">
+        <a href={`${href("/")}#profil`} className={linkClass}>
+          {c.about}
+        </a>
         <a href={`${href("/")}#projets`} className={linkClass}>
           {c.projects}
         </a>
         <Link href={href("/etude-de-cas/build-ci")} className={linkClass}>
           {c.caseStudy}
         </Link>
+        <a href={`${href("/")}#contact`} className={linkClass}>
+          {c.contact}
+        </a>
         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" data-umami-event="github-clic" className={linkClass}>
           GitHub
         </a>

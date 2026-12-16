@@ -48,6 +48,15 @@ const copy = {
     toastOk: "Merci pour votre message. Je reviens vers vous dès que possible.",
     toastKo: "Problème technique : votre message n'a pas pu être envoyé. Écrivez-moi directement par e-mail.",
     subject: (name, company) => `Portfolio · ${name}${company ? ` (${company})` : ""}`,
+    // Outil WebMCP : description lue par les agents IA du navigateur (le visiteur garde la main sur l'envoi)
+    tool: "Envoyer un message à Patrick Namegni, développeur full-stack disponible en CDI (recrutement, question sur un projet). Le message lui arrive par e-mail ; le visiteur confirme l'envoi.",
+    toolParams: {
+      name: "Nom et prénom de la personne qui écrit",
+      email: "Adresse e-mail où Patrick peut répondre",
+      company: "Entreprise de la personne qui écrit (facultatif)",
+      message: "Message pour Patrick, 10 caractères minimum",
+    },
+    toolOk: "Message envoyé à Patrick Namegni.",
     companyLine: "Entreprise",
   },
   en: {
@@ -77,6 +86,14 @@ const copy = {
     toastOk: "Thanks for your message. I'll get back to you as soon as possible.",
     toastKo: "Technical issue: your message could not be sent. Please email me directly.",
     subject: (name, company) => `Portfolio (EN) · ${name}${company ? ` (${company})` : ""}`,
+    tool: "Send a message to Patrick Namegni, full-stack developer available for a permanent role (hiring, question about a project). The message reaches him by email; the visitor confirms sending.",
+    toolParams: {
+      name: "Full name of the person writing",
+      email: "Email address where Patrick can reply",
+      company: "Company of the person writing (optional)",
+      message: "Message for Patrick, at least 10 characters",
+    },
+    toolOk: "Message sent to Patrick Namegni.",
     companyLine: "Company",
   },
 };
@@ -152,41 +169,52 @@ const Contact = () => {
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
   };
 
-  const validate = () => {
+  const validate = (values) => {
     const next = {};
-    if (!form.name.trim()) next.name = c.errors.name;
-    if (!form.email.trim()) next.email = c.errors.email;
-    else if (!EMAIL_REGEX.test(form.email.trim())) next.email = c.errors.emailInvalid;
-    if (!form.message.trim()) next.message = c.errors.message;
-    else if (form.message.trim().length < 10) next.message = c.errors.messageShort;
+    if (!values.name.trim()) next.name = c.errors.name;
+    if (!values.email.trim()) next.email = c.errors.email;
+    else if (!EMAIL_REGEX.test(values.email.trim())) next.email = c.errors.emailInvalid;
+    if (!values.message.trim()) next.message = c.errors.message;
+    else if (values.message.trim().length < 10) next.message = c.errors.messageShort;
     setErrors(next);
-    return Object.keys(next).length === 0;
+    return next;
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    if (!validate()) {
+    // Les valeurs sont relues dans le formulaire lui-même : un agent IA (WebMCP)
+    // peut remplir les champs sans passer par les événements de saisie de React
+    const data = new FormData(event.currentTarget);
+    const read = (key) => String(data.get(key) ?? "");
+    const values = { name: read("name"), email: read("email"), company: read("company"), message: read("message") };
+    setForm(values);
+    // Envoi déclenché par un agent : il reçoit le résultat en retour
+    const agent = event.nativeEvent?.agentInvoked && typeof event.nativeEvent.respondWith === "function" ? event.nativeEvent : null;
+
+    const problems = validate(values);
+    if (Object.keys(problems).length > 0) {
       showToast(c.toastFix, "error");
+      agent?.respondWith(Promise.resolve(Object.values(problems).join(" ")));
       return;
     }
 
     setLoading(true);
-    const company = companyValue.trim();
-    const subject = c.subject(form.name.trim(), company);
+    const company = values.company.trim();
+    const subject = c.subject(values.name.trim(), company);
 
-    emailjs
+    const sending = emailjs
       .send(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
         {
-          name: form.name,
-          from_name: form.name,
-          email: form.email,
-          reply_to: form.email,
+          name: values.name,
+          from_name: values.name,
+          email: values.email,
+          reply_to: values.email,
           to_name: "Patrick NAMEGNI",
           to_email: CONTACT_EMAIL,
           subject,
-          message: `${company ? `${c.companyLine} : ${company}\n\n` : ""}${form.message}`,
+          message: `${company ? `${c.companyLine} : ${company}\n\n` : ""}${values.message}`,
         },
         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
       )
@@ -197,13 +225,16 @@ const Contact = () => {
           showToast(c.toastOk, "success");
           setForm(EMPTY);
           setErrors({});
+          return c.toastOk;
         },
         (error) => {
           setLoading(false);
           console.error(error);
           showToast(c.toastKo, "error");
+          return c.toastKo;
         }
       );
+    agent?.respondWith(sending);
   };
 
   return (
@@ -264,9 +295,15 @@ const Contact = () => {
           </LazyOnView>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="lg:flex-1 min-w-0 self-start w-full flex flex-col gap-5">
-          <Field id="contact-name" name="name" label={c.name} placeholder={c.namePh} value={form.name} onChange={handleChange} error={errors.name} autoComplete="name" />
-          <Field id="contact-email" name="email" type="email" label={c.email} placeholder={c.emailPh} value={form.email} onChange={handleChange} error={errors.email} autoComplete="email" />
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          // WebMCP : le formulaire est proposé comme outil aux agents IA du navigateur (pas d'envoi automatique)
+          toolname="contacter_patrick_namegni"
+          tooldescription={c.tool}
+          className="lg:flex-1 min-w-0 self-start w-full flex flex-col gap-5">
+          <Field id="contact-name" name="name" label={c.name} placeholder={c.namePh} value={form.name} onChange={handleChange} error={errors.name} autoComplete="name" toolparamdescription={c.toolParams.name} />
+          <Field id="contact-email" name="email" type="email" label={c.email} placeholder={c.emailPh} value={form.email} onChange={handleChange} error={errors.email} autoComplete="email" toolparamdescription={c.toolParams.email} />
           <Field
             id="contact-company"
             name="company"
@@ -275,8 +312,9 @@ const Contact = () => {
             value={companyValue}
             onChange={handleChange}
             autoComplete="organization"
+            toolparamdescription={c.toolParams.company}
           />
-          <Field id="contact-message" name="message" multiline rows={7} label={c.message} placeholder={c.messagePh} value={form.message} onChange={handleChange} error={errors.message} />
+          <Field id="contact-message" name="message" multiline rows={7} label={c.message} placeholder={c.messagePh} value={form.message} onChange={handleChange} error={errors.message} toolparamdescription={c.toolParams.message} />
           <button
             type="submit"
             disabled={loading}

@@ -37,7 +37,11 @@ export const baseMetadata = (locale) => {
     title: { default: title, template: "%s | Patrick Namegni" },
     description,
     authors: [{ name: "Patrick Namegni" }],
-    alternates: alternates("/", locale),
+    alternates: {
+      ...alternates("/", locale),
+      // Version Markdown de l'accueil pour les agents IA (voir app/index.md)
+      types: { "text/markdown": locale === "fr" ? "/index.md" : "/en/index.md" },
+    },
     openGraph: {
       type: "website",
       locale: ogLocale,

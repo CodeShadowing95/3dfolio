@@ -27,3 +27,34 @@ ErrorDocument 404 /404.html
 
 # Ancien lien du CV : redirigé vers le CV actuel
 Redirect 301 /CV.pdf /cv/Patrick-Namegni-CV-FR.pdf
+
+# --- Agents IA ---
+# Types des fichiers générés pour les agents (llms.txt, versions Markdown)
+AddType "text/markdown; charset=utf-8" .md
+AddType "text/plain; charset=utf-8" .txt
+
+# Un agent qui demande « Accept: text/markdown » sur l'accueil reçoit la version Markdown
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^(index\.html)?$ /index.md [L]
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^en/?(index\.html)?$ /en/index.md [L]
+</IfModule>
+
+# En-têtes Link (RFC 8288) : chaque page annonce llms.txt, l'accueil annonce aussi sa version Markdown
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header append Vary Accept
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/(index\.html)?$#">
+    Header always set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  </If>
+  <If "%{REQUEST_URI} =~ m#^/en/(index\.html)?$#">
+    Header always set Link "</en/index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  </If>
+  <FilesMatch "\.md$">
+    Header append Vary Accept
+  </FilesMatch>
+</IfModule>
