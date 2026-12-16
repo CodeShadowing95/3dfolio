@@ -5,6 +5,7 @@ import "../globals.css";
 import { fontClassName } from "./fonts";
 import { I18nProvider } from "../../i18n/I18nProvider";
 import { languageScript } from "../../i18n/config";
+import { agentToolsScript } from "./agentTools";
 
 // Exécuté avant le premier affichage : masque l'intro si elle a déjà été vue
 // dans cette visite ou si le visiteur demande moins d'animations (voir views/Home.jsx)
@@ -18,6 +19,7 @@ export default function RootShell({ locale, children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: languageScript(locale) }} />
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <script dangerouslySetInnerHTML={{ __html: agentToolsScript(locale) }} />
       </head>
       <body className="bg-primary">
         <I18nProvider locale={locale}>{children}</I18nProvider>
